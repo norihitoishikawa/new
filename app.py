@@ -107,12 +107,13 @@ if len(map_data) > 0:
         }
     }
     
-    # PyDeckチャート（map_styleをNoneに設定してデフォルトマップを使用）
+    # PyDeckチャート（Cartoマップを使用）
     deck = pdk.Deck(
         layers=[scatter_layer],
         initial_view_state=view_state,
         tooltip=tooltip,
-        map_style=None
+        map_provider="carto",  # 地図プロバイダー（cartoは無料で使用可能）
+        map_style="road"       # 地図スタイル（road=道路地図）
     )
     
     st.pydeck_chart(deck)
